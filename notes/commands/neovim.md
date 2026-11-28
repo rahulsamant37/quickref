@@ -87,9 +87,9 @@ Active on C/C++ files. Autosets template and creates `input1.txt` / `output1.txt
 | `<F8>` / `<leader>ta` | Run & compare **all** test cases in a popup (`:CPRunAll` / `:CPTestAll`) |
 | `<F9>` / `<leader>cc` | Compile check only (`:CPCompile`) |
 | `<F6>` / `<leader>ci` | Run with custom input (test number, file path, or inline text) |
-| `<F7>` / `<leader>r` | Run interactively (prompts for input) |
-| `<leader>t` | Create/open test files (`:CPTest [n]`) |
-| `:CPDiff [n]` | Compare output with expected (`<leader>cd` is now the debug-print macro) |
+| `<F7>` | Run interactively (prompts for input) |
+| `:CPTest [n]` | Create/open test files |
+| `<leader>cd` | Insert `debug(word);` for the word under cursor |
 | `<leader>x` | Delete CP artifacts, binaries and problem metadata (`.problem_url`, `.problem_data.json`) |
 | `<leader>cb` | Submit via CPH Submit browser extension (`:CPSubmit`) |
 | `<leader>ca` | Copy whole file to clipboard (all buffers) |
