@@ -2,50 +2,74 @@
 
 Use with: `qref zsh`
 
-## Core Commands
+This page documents your customized interactive Zsh environment, shortcuts, aliases, and built-in functions.
 
-| Task | Command |
+---
+
+## Navigation & Directory Operations
+
+| Command / Alias | Action |
 |---|---|
-| Current path | `pwd` |
-| List files | `ls -lah` |
-| Previous directory | `cd -` |
-| Make nested directory | `mkdir -p a/b/c` |
-| Recursive copy | `cp -r src dst` |
-| Move or rename | `mv old new` |
-| Find command path | `which cmd` |
-| Command type | `type cmd` |
-| Search text | `rg "pattern"` |
-| Reload zsh config | `source ~/.zshrc` |
+| `z <dir>` | Smart directory jumping using `zoxide` (replaces `cd`) |
+| `..` | Go up one directory |
+| `...` | Go up two directories |
+| `....` | Go up three directories |
+| `h` | Go to home directory (`cd ~`) |
+| `mkcd <dir>` | Create directory and enter it (`mkdir -p dir && cd dir`) |
 
-## Keybinds
+---
+
+## Enhanced Command Aliases (Modern CLI Tools)
+
+| Command / Alias | Replacement | Description |
+|---|---|---|
+| `ls` | `eza --icons --group-directories-first` | Modern file list with icons |
+| `ll` | `eza -la --icons --group-directories-first` | Long format list with hidden files and icons |
+| `tree` | `eza --tree --icons` | Directory tree layout with icons |
+| `cat` | `bat --paging=never` | Syntax-highlighted view without paging |
+| `help` | `bat --plain --language=help` | Pretty-printed command line help pages |
+| `preview` | `fzf --preview "bat --color=always ... {}"` | Fuzzy file finder with syntax-highlighted preview |
+| `b` | `btop` | Beautiful system monitor (replaces top/htop) |
+| `c` | `clear` | Clear screen |
+| `q` | `exit` | Quit shell session |
+| `zj` | `zellij` | Start terminal multiplexer |
+
+---
+
+## Interactive Command Line Shortcuts
 
 | Key | Action |
 |---|---|
-| `Ctrl+R` | Reverse history search |
-| `Up Arrow` | Previous history match for typed prefix |
-| `Down Arrow` | Next history match for typed prefix |
-| `Alt+B` | Back one word |
-| `Alt+F` | Forward one word |
-| `Ctrl+Left` | Back one word |
-| `Ctrl+Right` | Forward one word |
-| `Ctrl+W` | Delete previous word |
-| `Ctrl+U` | Delete to line start |
-| `Ctrl+K` | Delete to line end |
-| `Ctrl+Y` | Paste deleted text |
-| `Ctrl+X Ctrl+E` | Edit command in Neovim |
-| `Ctrl+A` | Jump to line start |
-| `Ctrl+E` | Jump to line end |
+| `Up Arrow` / `Down Arrow` | Search history matching the typed prefix |
+| `Ctrl + R` | Search command history interactively with fuzzy finder (`fzf`) |
+| `Alt + B` / `Alt + F` | Move backward / forward by one word |
+| `Ctrl + Left` / `Ctrl + Right` | Move backward / forward by one word |
+| `Ctrl + W` | Delete previous word |
+| `Ctrl + U` | Delete from cursor to start of line |
+| `Ctrl + K` | Delete from cursor to end of line |
+| `Ctrl + Y` | Paste deleted text (yank) |
+| `Ctrl + A` / `Ctrl + E` | Jump to start / end of line |
+| `Ctrl + X Ctrl + E` | Open current line in Neovim for multi-line editing |
 
-## Useful Helpers (Your Setup)
+---
 
-- `please` rerun previous command with `sudo`
-- `hgrep <pattern>` search command history
-- `mkcd <dir>` make directory and enter it
-- `l`, `la`, `lsa` quick listings
+## Custom Zsh Functions & Utilities
 
-## Useful Patterns
+### Competitive Companion Target Directory (`cct`)
+Allows mapping the automated competitive programming problem listener destination folder dynamically.
+- `cct` or `cct here`: Set the Competitive Companion target directory to the current path.
+- `cct <path>`: Set target directory to specified path.
+- `cct pick [root]`: Pick an existing directory interactively using `fzf`.
+- `cct show` or `cct status`: Show current active/pinned directory.
+- `cct clear`: Remove the pinned target directory and fall back to default listener folder.
 
-- `ls **/*.py`
-- `echo *(.N)`
-- `echo *(/)`
-- `print -l **/*(.om[1,10])`
+### Other Helpers
+- `please`: Rerun the previous terminal command with `sudo` prefix.
+- `hgrep <pattern>`: Search through commands history with ripgrep (case-insensitive).
+- `qn <title>`: Create a new quickref note.
+- `ref <query>` / `qref <query>`: Find and open markdown notes in this repository.
+
+---
+
+## Git Aliases
+- `gs`: Short alias for `git status`
