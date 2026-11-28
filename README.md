@@ -185,19 +185,35 @@ Note: `qnewref` currently writes new notes under `$QUICKREF_DIR/notes`.
 
 ## Neovim Integration (Optional)
 
-If your Neovim config exposes quickref commands, typical usage is:
+If you use Neovim with `lazy.nvim`, you can integrate quickref by adding the following plugin specification (e.g., to `lua/custom/plugins/quickref.lua`):
 
-- `:QuickrefFiles` to browse notes
-- `:QuickrefGrep` to search notes
-- `:QuickrefOpen` to open the project README
-- `:QuickrefNew [title]` to create a new dated note
+```lua
+return {
+  'rahulsamant37/quickref', -- or your local path like dir = '~/github/quickref'
+  dependencies = { 'nvim-telescope/telescope.nvim' },
+  keys = {
+    { '<leader>sq', '<cmd>QuickrefFiles<CR>', desc = '[S]earch [Q]uickref files' },
+    { '<leader>sQ', '<cmd>QuickrefGrep<CR>', desc = '[S]earch [Q]uickref grep' },
+    { '<leader>qo', '<cmd>QuickrefOpen<CR>', desc = '[Q]uickref [O]pen' },
+    { '<leader>qn', '<cmd>QuickrefNew<CR>', desc = '[Q]uickref [N]ew note' },
+  },
+  config = function()
+    -- If using a local clone, set up the commands manually if not using a proper Neovim plugin structure yet
+    -- Example commands to add:
+    -- :QuickrefFiles to browse notes
+    -- :QuickrefGrep to search notes
+    -- :QuickrefOpen to open the project README
+    -- :QuickrefNew [title] to create a new dated note
+  end,
+}
+```
 
-Typical keymaps:
+Typical usage:
 
-- `<leader>sq` browse notes
-- `<leader>sQ` grep notes
-- `<leader>qo` open quickref README
-- `<leader>qn` create note
+- `:QuickrefFiles` (`<leader>sq`) to browse notes
+- `:QuickrefGrep` (`<leader>sQ`) to search notes
+- `:QuickrefOpen` (`<leader>qo`) to open the project README
+- `:QuickrefNew [title]` (`<leader>qn`) to create a new dated note
 
 ## Performance
 
