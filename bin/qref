@@ -8,13 +8,32 @@ STL_ROOT="$NOTES_ROOT/commands/cpp-stl"
 STL_INDEX_FILE="$STL_ROOT/index.md"
 USE_FZF=1
 USE_PREVIEW=1
+FORCE_PREVIEW=1
+FORCE_NO_PREVIEW=0
 
 if [[ "${QUICKREF_NO_FZF:-0}" == "1" ]]; then
   USE_FZF=0
 fi
 
-if [[ "${QUICKREF_NO_PREVIEW:-0}" == "1" ]]; then
+args=()
+for arg in "$@"; do
+  case "$arg" in
+    --preview)
+      FORCE_PREVIEW=1
+      ;;
+    --no-preview)
+      FORCE_NO_PREVIEW=1
+      ;;
+    *)
+      args+=("$arg")
+      ;;
+  esac
+done
+
+if [[ "$FORCE_NO_PREVIEW" -eq 1 ]]; then
   USE_PREVIEW=0
+elif [[ "$FORCE_PREVIEW" -eq 1 ]]; then
+  USE_PREVIEW=1
 fi
 
 if [[ ! -d "$ROOT" ]]; then
@@ -55,6 +74,7 @@ open_in_editor() {
 pick_file_with_preview() {
   local prompt="$1"
   local files="$2"
+  local preview_query="${3:-}"
   local choice
 
   if [[ -z "$files" ]]; then
@@ -63,10 +83,17 @@ pick_file_with_preview() {
 
   if [[ "$USE_FZF" -eq 1 ]] && command -v fzf >/dev/null 2>&1; then
     if [[ "$USE_PREVIEW" -eq 1 ]]; then
-      choice="$(printf '%s\n' "$files" \
-        | fzf --prompt="$prompt" \
-              --preview 'sed -n "1,200p" {}' \
-              --preview-window=right:60%)" || return 1
+      if [[ -n "$preview_query" ]]; then
+        choice="$(printf '%s\n' "$files" \
+          | fzf --prompt="$prompt" \
+                --preview "bash -c 'set -o pipefail; rg --line-number --color=always --smart-case -C 2 -- \"$preview_query\" \"{}\" | sed -n \"1,200p\" || sed -n \"1,200p\" \"{}\"'" \
+                --preview-window=right:60%)" || return 1
+      else
+        choice="$(printf '%s\n' "$files" \
+          | fzf --prompt="$prompt" \
+                --preview 'sed -n "1,200p" {}' \
+                --preview-window=right:60%)" || return 1
+      fi
     else
       choice="$(printf '%s\n' "$files" | fzf --prompt="$prompt")" || return 1
     fi
@@ -207,26 +234,33 @@ open_search_result() {
   local matches
   matches="$(rg --line-number --no-heading --smart-case --color=never --glob '!**/index.md' "$query" "$NOTES_ROOT" || true)"
 
-  if [[ -z "$matches" ]]; then
+  local file_matches
+  if command -v fd >/dev/null 2>&1; then
+    file_matches="$(fd . "$NOTES_ROOT" --type f --hidden --follow --exclude .git | awk '!/\/index\.md$/' | grep -i -F "$query" || true)"
+  else
+    file_matches="$(find "$NOTES_ROOT" -type f ! -path '*/.git/*' | awk '!/\/index\.md$/' | grep -i -F "$query" || true)"
+  fi
+
+  if [[ -z "$matches" && -z "$file_matches" ]]; then
     echo "No matches for: $query" >&2
     exit 1
   fi
 
   local files
-  files="$(printf '%s\n' "$matches" | cut -d: -f1 | awk '!seen[$0]++')"
+  files="$(printf '%s\n' "$(printf '%s\n' "$matches" | cut -d: -f1)" "$file_matches" | awk 'NF' | awk '!seen[$0]++')"
 
-  pick_file_with_preview 'quickref matches> ' "$files"
+  pick_file_with_preview 'quickref matches> ' "$files" "$query"
 }
 
-if [[ $# -eq 1 && "$1" == "--help" ]]; then
+if [[ ${#args[@]} -eq 1 && "${args[0]}" == "--help" ]]; then
   if [[ ! -f "$INDEX_FILE" ]]; then
     echo "quickref index not found: $INDEX_FILE" >&2
     exit 1
   fi
 
   open_in_editor "$INDEX_FILE"
-elif [[ $# -eq 1 ]]; then
-  arg_lower="$(printf '%s' "$1" | tr '[:upper:]' '[:lower:]')"
+elif [[ ${#args[@]} -eq 1 ]]; then
+  arg_lower="$(printf '%s' "${args[0]}" | tr '[:upper:]' '[:lower:]')"
 
   case "$arg_lower" in
     stl|cpp-stl|c++-stl|--stl)
@@ -239,12 +273,12 @@ elif [[ $# -eq 1 ]]; then
       if is_stl_topic "$arg_lower"; then
         open_stl_topic "$arg_lower"
       else
-        open_search_result "$*"
+        open_search_result "${args[*]}"
       fi
       ;;
   esac
-elif [[ $# -eq 0 ]]; then
+elif [[ ${#args[@]} -eq 0 ]]; then
   open_file_picker
 else
-  open_search_result "$*"
+  open_search_result "${args[*]}"
 fi
