@@ -15,15 +15,12 @@ Config lives in `~/.config/nvim/lua/custom/cp/` (edit the plugin with `<leader>c
 | `<F8>`, `<leader>ta` | `:CPRunAll` / `:CPTestAll` | **Run & Compare ALL tests**. Compiles once, runs every `inputN.txt`, checks against `outputN.txt`, shows a results popup. |
 | `<F9>`, `<leader>cc` | `:CPCompile` | **Compile Only**. Check for errors. |
 | `<F6>`, `<leader>ci` | — | **Custom Input**. Prompt accepts a test number (`2` → `input2.txt`), a file path, or raw inline input. |
-| `<F7>`, `<leader>r` | `:CPRunInteractive` | **Interactive Run** in a split terminal (does not read `input1.txt`). |
-| `<leader>t`, `<leader>ct` | `:CPTest [n]` | **Test Files**. Opens `input1.txt` + `output1.txt` (or `inputN`/`outputN` with `:CPTest 3`). |
-| — | `:CPDiff [n]` | **Diff** `output.txt` against `output1.txt` (or `outputN.txt`). |
+| `<F7>` | `:CPRunInteractive` | **Interactive Run** in a split terminal (does not read `input1.txt`). |
+| — | `:CPTest [n]` | **Test Files**. Opens `input1.txt` + `output1.txt` (or `inputN`/`outputN` with `:CPTest 3`). |
 | `<leader>x` | `:CPClear` | **Clear**. Deletes binary, `input*`/`output*`/`expected*` files and problem metadata (`.problem_url`, `.problem-url`, `.problem_data.json`). |
 | `<leader>cn` | `:CPNew` | **New File** from a template snippet. |
 | `<leader>cs` | `:CPStress` | **Stress Test** (see below). |
 | `<leader>cm` / `<leader>cM` | `:CPCycleMode` / `:CPMode <m>` | Cycle / pick compile mode (`fast` → `debug` → `submit`). |
-
-> ⚠️ `<leader>cd` is mapped twice in `cp.lua`; the later **Debug Print** macro wins in C/C++ buffers. Use **`:CPDiff`** to diff output.
 
 ### `<F8>` Results Popup
 
@@ -83,7 +80,7 @@ If the extension does not pick up the solution within ~7 s you get an error: res
 | `<leader>fl` | `for (int i = 0; i < n; i++) { }` below, cursor inside |
 | `<leader>fL` | `for (int i = 1; i <= n; i++) { }` |
 | `<leader>cv` | `vector<int> a(n);` + read loop |
-| `<leader>cd` | `db(word);` debug print of word under cursor |
+| `<leader>cd` | `debug(word);` for the word under cursor (prints `[DEBUG] word = …` with `-DLOCAL`, no-op on judge). In C: `debug("word = %lld\n", (long long)(word));` |
 | `<leader>cw` | On `a` in `a, b` → `swap(a, b);` |
 | `<leader>cS` | `sort(a.begin(), a.end());` |
 | `<leader>cR` | `reverse(a.begin(), a.end());` |
@@ -116,7 +113,9 @@ C++ snippets are now split into `lua/snippets/cpp/cp.lua` and `lua/snippets/cpp/
 | `cpa` | `main()` only, no test loop |
 | `cpinter` | Interactive problems (query/answer helpers, flushing) |
 | `cpext` | Extended: math utils + DSU |
-| `cpmin` | Bare-bones includes + `main` (was `basiccpp`) |
+| `cpmin` | Bare-bones includes + `debug(x)` + `main` (was `basiccpp`) |
+
+Every CP template (`cpfull`, `cpbasic`, `cpa`, `cpinter`, `cpext`, `cpmin`, and the C `cpbasic`/`cpa`) defines `debug(...)`, so `<leader>cd` always compiles.
 | `cppdev` | Plain `<iostream>` program for learning/testing (non-CP) |
 
 **Small snippets**
@@ -164,5 +163,4 @@ clangd now runs with `--function-arg-placeholders=0` (completion inserts only th
 
 ## Tips
 
-- `<leader>t`, `<leader>r` now share prefixes with `<leader>ta`, `<leader>tm`, `<leader>rn`, so Neovim waits for `timeoutlen` before running them. Press quickly or use the `<F*>` keys.
-- `:CPRun 3` + `:CPDiff 3` = debug one specific failing test after `<F8>`.
+- After `<F8>` shows a failing test, `:CPRun 3` reruns just that test so you can check `output.txt` / stderr.
