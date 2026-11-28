@@ -2,119 +2,137 @@
 
 Use with: `qref neovim`
 
-## Core Commands
+This is a single integrated Neovim environment combining your **Kickstart** defaults with **NvChad** UI, theming (`base46`), and custom configurations for **Competitive Programming** and **Rust**.
 
-| Task | Command |
-|---|---|
-| Open file | `:e path/to/file` |
-| Save | `:w` |
-| Save and quit | `:wq` |
-| Quit | `:q` |
-| Force quit | `:q!` |
-| List buffers | `:buffers` |
-| Split horizontal | `:split` |
-| Split vertical | `:vsplit` |
-| Replace all | `:%s/old/new/g` |
-| Replace with confirm | `:%s/old/new/gc` |
+---
 
-## Most Used Keys
+## Core Neovim & Navigation
 
-| Key | Action |
+| Key / Cmd | Action |
 |---|---|
 | `h j k l` | Move cursor |
-| `w b e` | Word motions |
-| `0 ^ $` | Start and end of line |
+| `w b e` | Word motions (forward, backward, end of word) |
+| `0 ^ $` | Start of line, first non-blank, end of line |
 | `gg G` | Top and bottom of file |
-| `i a o` | Insert modes |
-| `dd yy p` | Cut, copy, paste |
-| `u` | Undo |
-| `Ctrl+R` | Redo |
-| `/text` `n` `N` | Search and navigate results |
+| `i a o` | Insert mode (before, after, new line below) |
+| `dd yy p` | Cut (delete), copy (yank), paste |
+| `u` / `Ctrl + R` | Undo / Redo |
+| `/text` `n` `N` | Search forward, next match, previous match |
+| `:w` / `:q` / `:wq` | Save, Quit, Save & Quit |
+| `:q!` | Force quit without saving |
+| `<C-_>` / `<C-/>` | Toggle comment (Kickstart) |
+| `<leader>/` | Toggle comment (NvChad style) |
+| `<leader>fm` | Format current buffer (Conform) |
+| `<leader>qq` | Open diagnostic [Q]uickfix list |
 
-## Buffer Keybinds (Your Setup)
+---
+
+## NvChad Integrated Mappings
+
+### Buffer Tabs (`tabufline`)
+| Key | Action |
+|---|---|
+| `<tab>` | Go to next buffer tab |
+| `<S-tab>` | Go to previous buffer tab |
+| `<leader>be` | Open a new empty buffer tab (Kickstart) |
+| `<leader>bx` | Close current buffer tab |
+
+### NvimTree File Explorer
+| Key | Action |
+|---|---|
+| `<C-n>` | Toggle NvimTree file explorer |
+| `<leader>e` | Focus NvimTree explorer |
+| `<leader>-` | Toggle NvimTree file explorer (mapped to leader minus) |
+
+### Terminal Management
+| Key | Action |
+|---|---|
+| `<leader>ht` | New horizontal terminal |
+| `<leader>vt` | New vertical terminal |
+| `Alt + h` | Toggle horizontal terminal |
+| `Alt + v` | Toggle vertical terminal |
+| `Alt + i` | Toggle floating terminal |
+| `<C-x>` | Escape terminal insert mode |
+
+### UI & Themes
+| Key | Action |
+|---|---|
+| `<leader>Th` | NvChad theme picker popup (capital T) |
+| `<leader>ch` | NvChad cheatsheet picker |
+
+---
+
+## Telescope Mappings
 
 | Key | Action |
 |---|---|
-| `<leader>be` | New empty buffer |
-| `<leader>bl` | List buffers |
-| `<leader>bn` | Next buffer |
-| `<leader>bp` | Previous buffer |
-| `<leader>bb` | Last buffer |
-| `<leader>bd` | Delete current buffer |
-| `<S-l>` / `]b` | Next buffer |
-| `<S-h>` / `[b` | Previous buffer |
+| `<leader>ff` | [F]ind [F]iles |
+| `<leader>fa` | [F]ind [A]ll files (including hidden/ignored) |
+| `<leader>fw` | Find text with live grep |
+| `<leader>fb` | [F]ind [B]uffers |
+| `<leader>fh` | [F]ind [H]elp |
+| `<leader>fo` | [F]ind [O]ld files |
+| `<leader>fz` | Find in current buffer fuzzy |
+| `<leader>cm` | Show Git commits |
+| `<leader>gt` | Show Git status |
 
-## Window Movement
+---
 
-- `Ctrl+W W`
-- `Ctrl+W H`
-- `Ctrl+W J`
-- `Ctrl+W K`
-- `Ctrl+W L`
+## Competitive Programming (CP) Keybinds
+Active on C/C++ files. Autosets template and creates `input1.txt` / `output1.txt` upon file creation.
 
-## Macro Basics
-
-1. `qa`
-2. do edits
-3. `q`
-4. `@a`
-5. `10@a`
-
-## Motion Tips
-
-Use `f<char>` when you want to land exactly on the character
-Use `t<char>` when you want to position just before the character
-
-## Your Run and Compile Commands
-
-| Task | Command |
+| Key / Command | Action |
 |---|---|
-| Compile and run current C/C++/Java/Rust file | `:R` |
-| Compile/check current C/C++/Java/Rust file | `:RCompile` |
-| C/C++ compile and run (CP workflow) | `:CPRun` |
-| C/C++ compile only (CP workflow) | `:CPCompile` |
-| C/C++ interactive run (CP workflow) | `:CPRunInteractive` |
-
-Notes:
-
-- `:R` on Rust uses `cargo run --bin <target>` if inside a Cargo project (auto-detected from current file when possible), otherwise `rustc` for single-file Rust.
-- If a Cargo workspace has multiple binaries and target inference is ambiguous, Neovim prompts you to select a binary.
-- `:RCompile` on Rust uses `cargo check` in Cargo projects, otherwise a `rustc` compile check.
-
-## CP Keybinds You Already Have (C/C++ Buffers)
-
-| Key | Action |
-|---|---|
-| `<F5>` / `<leader>cr` | Compile and run |
-| `<F9>` / `<leader>cc` | Compile only |
-| `<F6>` / `<leader>ci` | Run with custom input |
-| `<F7>` / `<leader>r` | Interactive run |
-| `<leader>t` / `<leader>ct` | Create/open test files |
+| `<F5>` / `<leader>cr` | Compile and run (executes `:CPRun` or `:R`) |
+| `<F9>` / `<leader>cc` | Compile check only (`:CPCompile` or `:RCompile`) |
+| `<F6>` / `<leader>ci` | Run with custom input (`input1.txt`) |
+| `<F7>` / `<leader>r` | Run interactively (prompts for input) |
+| `<leader>t` | Create/open test files |
 | `<leader>cd` | Compare output with expected |
-| `<leader>x` | Delete generated CP artifacts |
+| `<leader>x` | Delete CP generated artifacts (`input*`, `output*`, `expected*`, binaries) |
+| `<leader>cs` | Trigger CP stress test |
+| `<leader>cn` | Create new CP file from template |
+| `<leader>cm` | Cycle compile mode (`fast` -> `debug` -> `submit`) |
+| `<leader>cM` | Pick compile mode via UI popup |
+| `:CPMode <mode>` | Directly set compile mode (`fast`, `debug`, `submit`) |
 
-## Rust Keybinds (Rust Buffers)
+---
+
+## Rust Keybinds
+Active on Rust files.
 
 | Key | Action |
 |---|---|
-| `<F5>` / `<leader>cr` | Compile and run (`:R`) |
-| `<F9>` / `<leader>cc` | Compile/check (`:RCompile`) |
+| `<F5>` / `<leader>cr` | Compile and run (automatically uses `cargo run`) |
+| `<F9>` / `<leader>cc` | Cargo check |
+| `<leader>cv` | Crates: Show versions popup (in `Cargo.toml`) |
+| `<leader>cf` | Crates: Show features popup (in `Cargo.toml`) |
+| `<leader>cd` | Crates: Show dependencies popup (in `Cargo.toml`) |
+| `<leader>cu` | Crates: Update selected/current crate |
+| `<leader>ca` | Crates: Update all crates |
+| `<leader>cU` | Crates: Upgrade selected/current crate |
+| `<leader>cA` | Crates: Upgrade all crates |
 
-## How To Discover Commands and Keybinds Fast
+---
 
-| What you want | Command |
+## Quickref Mappings
+Directly access and manage this quickref knowledge base.
+
+| Key | Action |
 |---|---|
-| List all user commands | `:command` |
-| Check one command definition | `:command R` |
-| See where a command was last set | `:verbose command R` |
-| Search commands interactively | `:Telescope commands` |
-| Search keymaps interactively | `:Telescope keymaps` |
-| Show all normal-mode maps | `:nmap` |
-| Inspect one mapping | `:nmap <leader>r` |
-| See mapping source file/line | `:verbose nmap <leader>r` |
+| `<leader>sq` | Search/find files in quickref repository |
+| `<leader>sQ` | Grep/search text in quickref repository |
+| `<leader>qo` | Open the quickref README index file |
+| `<leader>qn` | Create a new quickref note (prompts for title) |
 
-Also useful in your setup:
+---
 
-- `:help :command`
-- `:help map-listing`
-- `:help :verbose`
+## Discovering Commands & Keybinds
+
+| Command | Action |
+|---|---|
+| `:Telescope keymaps` | List and search all active keymaps interactively |
+| `:Telescope commands` | List and search all user-defined commands |
+| `:verbose nmap <keys>` | Show where a keybinding was defined |
+| `<leader>wK` | WhichKey list all keymaps |
+| `<leader>wk` | WhichKey query lookup |
