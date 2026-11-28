@@ -83,18 +83,36 @@ Active on C/C++ files. Autosets template and creates `input1.txt` / `output1.txt
 
 | Key / Command | Action |
 |---|---|
-| `<F5>` / `<leader>cr` | Compile and run (executes `:CPRun` or `:R`) |
-| `<F9>` / `<leader>cc` | Compile check only (`:CPCompile` or `:RCompile`) |
-| `<F6>` / `<leader>ci` | Run with custom input (`input1.txt`) |
+| `<F5>` / `<leader>cr` | Compile and run (`:CPRun [n]`, e.g. `:CPRun 2` uses `input2.txt`) |
+| `<F8>` / `<leader>ta` | Run & compare **all** test cases in a popup (`:CPRunAll` / `:CPTestAll`) |
+| `<F9>` / `<leader>cc` | Compile check only (`:CPCompile`) |
+| `<F6>` / `<leader>ci` | Run with custom input (test number, file path, or inline text) |
 | `<F7>` / `<leader>r` | Run interactively (prompts for input) |
-| `<leader>t` | Create/open test files |
-| `<leader>cd` | Compare output with expected |
-| `<leader>x` | Delete CP generated artifacts (`input*`, `output*`, `expected*`, binaries) |
+| `<leader>t` | Create/open test files (`:CPTest [n]`) |
+| `:CPDiff [n]` | Compare output with expected (`<leader>cd` is now the debug-print macro) |
+| `<leader>x` | Delete CP artifacts, binaries and problem metadata (`.problem_url`, `.problem_data.json`) |
+| `<leader>cb` | Submit via CPH Submit browser extension (`:CPSubmit`) |
+| `<leader>ca` | Copy whole file to clipboard (all buffers) |
 | `<leader>cs` | Trigger CP stress test |
 | `<leader>cn` | Create new CP file from template |
 | `<leader>cm` | Cycle compile mode (`fast` -> `debug` -> `submit`) |
 | `<leader>cM` | Pick compile mode via UI popup |
 | `:CPMode <mode>` | Directly set compile mode (`fast`, `debug`, `submit`) |
+| `:CPCompanionStart/Stop/Status` | Control the Competitive Companion listener (port `27121`, auto-starts) |
+
+Fast-edit macros (`<leader>fl`, `<leader>cv`, `<leader>cw`, …), snippets and details: `qref nvim-cp`.
+
+---
+
+## Markdown & Notebooks
+
+| Key / Command | Action |
+|---|---|
+| `<leader>tm` | Toggle rendered Markdown (`render-markdown.nvim`, incl. LaTeX math) |
+| `:RenderMarkdown` | Render-markdown commands |
+| `<leader>jl` / `:JupyterLab` | Open current `.ipynb` in JupyterLab Desktop (notebook buffers only) |
+
+Treesitter parsers now also include `latex` and `yaml`.
 
 ---
 
